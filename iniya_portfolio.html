@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniya's Portfolio</title>
+  <style>
+    /* ---------- General Styles ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background: #f4f4f9;
+      color: #333;
+    }
+
+    h1, h2, h3 {
+      color: #222;
+    }
+
+    a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: #ffd700;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: #4b0082;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    /* ---------- Hero Section ---------- */
+    #home {
+      background: #00c2cb;
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    #home h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    #home p {
+      font-size: 1.2rem;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      background: #eee;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: #4b0082;
+      color: #fff;
+    }
+
+    /* ---------- Projects ---------- */
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .project-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      flex: 1 1 300px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---------- Contact ---------- */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea, button {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    button {
+      background: #4b0082;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #320055;
+    }
+
+    #response {
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: #fff;
+      margin-top: 20px;
+    }
+
+    footer a {
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home">
+    <h2 id="home-title"></h2>
+    <p>Web Developer | Designer | Dreamer</p>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am <b>Iniya.S</b>, a student learning web development. I enjoy creating simple, 
+      responsive websites and exploring new technologies.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">C Programming</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A sleek personal site built with HTML, CSS, and JS.</p>
+      </div>
+      <div class="project-card">
+        <h3>Weather App</h3>
+        <p>Real-time weather updates using OpenWeather API.</p>
+      </div>
+      <div class="project-card">
+        <h3>Calculator</h3>
+        <p>A basic calculator web app made with JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="iniyasniniya@gmail.com" required>
+      <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p id="response"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Iniya.S | All rights reserved. | 
+       <a href="mailto:iniyasniniya@gmail.com">iniyasniniya@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Typing Effect
+    const text = "Hi, I'm Iniya.S 👋";
+    let i = 0;
+    function typeEffect() {
+      if (i < text.length) {
+        document.getElementById("home-title").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 100);
+      }
+    }
+    window.onload = typeEffect;
+
+    // Contact Form Message
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      document.getElementById("response").innerText = 
+        `Thanks ${name}! Your message has been received.`;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
